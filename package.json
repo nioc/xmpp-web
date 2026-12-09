@@ -51,6 +51,7 @@
     "gemoji": "^8.1.0",
     "mime": "^4.1.2",
     "nanoid": "^5.1.16",
+    "otr": "^1.3.1",
     "pinia": "^3.0.4",
     "sanitize-html": "^2.18.2",
     "spdx-license-list": "^6.12.0",
