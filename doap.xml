@@ -165,6 +165,13 @@
 
         <release>
             <Version>
+                <revision>0.12.3</revision>
+                <created>2027-01-01</created>
+                <file-release rdf:resource="https://github.com/nioc/xmpp-web/releases/download/0.12.3/xmpp-web-0.12.3.tar.gz"/>
+            </Version>
+        </release>
+        <release>
+            <Version>
                 <revision>0.12.2</revision>
                 <created>2026-11-20</created>
                 <file-release rdf:resource="https://github.com/nioc/xmpp-web/releases/download/0.12.2/xmpp-web-0.12.2.tar.gz"/>
