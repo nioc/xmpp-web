@@ -1,5 +1,5 @@
 # build stage
-FROM node:lts-alpine as build-stage
+FROM node:lts-alpine AS build-stage
 RUN apk add git
 # enable pnpm from nodejs corepack
 ENV PNPM_HOME="/pnpm"
@@ -20,7 +20,7 @@ COPY . .
 RUN pnpm run build
 
 # production stage
-FROM nginx:stable-alpine as production-stage
+FROM nginx/nginx-unprivileged:alpine-slim AS production-stage
 # copy html files
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 # copy nginx conf
@@ -47,17 +47,19 @@ ENV APP_SSO_JID_HEADER=
 ENV APP_SSO_PASSWORD_HEADER=
 ENV XMPP_CONNECT_TIMEOUT=
 ENV XMPP_WS=http://localhost:5280/xmpp-websocket
-EXPOSE 80/tcp
+EXPOSE 8080/tcp
 
 # Tag image
 ARG GIT_COMMIT=unspecified
 ARG BUILD_DATE
 ARG VERSION=unspecified
-LABEL org.label-schema.name="xmpp-web"
-LABEL org.label-schema.vendor="nioc"
-LABEL org.label-schema.license="AGPL-3.0-or-later"
-LABEL org.label-schema.vcs-url="https://github.com/nioc/xmpp-web"
-LABEL org.label-schema.vcs-ref=$GIT_COMMIT
-LABEL org.label-schema.build-date=$BUILD_DATE
-LABEL org.label-schema.version=$VERSION
+LABEL org.opencontainers.image.title="xmpp-web"
+LABEL org.opencontainers.image.vendor="nioc"
+LABEL org.opencontainers.image.description="Lightweight web chat client for XMPP server"
+LABEL org.opencontainers.image.licenses="AGPL-3.0-or-later"
+LABEL org.opencontainers.image.source="https://github.com/nioc/xmpp-web"
+LABEL org.opencontainers.image.url="https://github.com/nioc/xmpp-web"
+LABEL org.opencontainers.image.revision=$GIT_COMMIT
+LABEL org.opencontainers.image.created=$BUILD_DATE
+LABEL org.opencontainers.image.version=$VERSION
 LABEL maintainer="nioc <dev@nioc.eu>"

@@ -13,19 +13,21 @@ Lightweight web chat client for XMPP server.
 
 ## Table of contents
 
-- [Key features](#key-features)
-- [Installation](#installation)
-  - [Ansible](#ansible)
-  - [Archive](#archive)
-  - [Docker image](#docker-image)
-  - [Build from source](#build-from-source)
-- [Upgrade](#upgrade)
-  - [Archive](#archive)
-  - [Docker image](#docker-image)
-- [Configuration](#configuration)
-- [Contributing](#contributing)
-- [Credits](#credits)
-- [License](#license)
+- [XMPP Web](#xmpp-web)
+  - [Table of contents](#table-of-contents)
+  - [Key features](#key-features)
+  - [Installation](#installation)
+    - [Install with Ansible](#install-with-ansible)
+    - [Install from archive](#install-from-archive)
+    - [Use the Docker image](#use-the-docker-image)
+    - [Build from source](#build-from-source)
+  - [Upgrade](#upgrade)
+    - [Update from archive](#update-from-archive)
+    - [Update the Docker image](#update-the-docker-image)
+  - [Configuration](#configuration)
+  - [Contributing](#contributing)
+  - [Credits](#credits)
+  - [License](#license)
 
 ## Key features
 
@@ -52,18 +54,18 @@ Lightweight web chat client for XMPP server.
 
 There are 4 different ways to install XMPP Web:
 
-- using [Docker image](#docker-image) (easiest, **strongly recommended**),
-- using [release archive](#archive),
+- using [Docker image](#use-the-docker-image) (easiest, **strongly recommended**),
+- using [release archive](#install-from-archive),
 - build from [source code](#build-from-source) (latest code but hardest).
-- ~~from provided [Ansible role](#ansible)~~ (not maintained),
+- ~~from provided [Ansible role](#install-with-ansible)~~ (not maintained),
 
-### Ansible
+### Install with Ansible
 
 Long time ago, we provided an [Ansible role](/docs/ansible/xmpp-web/README.md).
 It had not been updated since 2020 and nobody used it, **it is not maintained anymore**.
 You can still use it but it will not set all the relevant configuration in `local.js`.
 
-### Archive
+### Install from archive
 
 You can download latest `.tar.gz` archive, unpack files in web directory and configure:
 
@@ -81,7 +83,7 @@ wget https://github.com/nioc/xmpp-web/releases/latest/download/xmpp-web-0.9.7.ta
   && chown www-data /var/www/xmpp-web/ -R
 ```
 
-### Docker image
+### Use the Docker image
 
 On each release, we also build a [Docker image](https://hub.docker.com/r/nioc/xmpp-web) which is the latest stable Nginx (Alpine variant in order to keep lightweight) serving the generated assets. Configuration in `local.js` is set up according to environment variables (names and meanings are explained in [configuration](#configuration) section).
 
@@ -90,20 +92,21 @@ This can be used:
 - as standalone service:
 
   ```bash
-  docker run -it -p 80:80 --rm \
+  docker run -it -p 8080:8080 --rm \
   -e XMPP_WS=https://domain-xmpp.ltd:5281/xmpp-websocket \
   -e APP_DEFAULT_DOMAIN=domain-xmpp.ltd \
   --name xmpp-web-1 nioc/xmpp-web
   ```
 
 - in a `docker-compose.yml` file:
+
   ```yml
   version: "3.4"
   services:
     xmpp-web:
       image: nioc/xmpp-web:latest
       ports:
-        - "80:80"
+        - "8080:8080"
       environment:
         - XMPP_WS=https://domain-xmpp.ltd:5281/xmpp-websocket
         - APP_DEFAULT_DOMAIN=domain-xmpp.ltd
@@ -125,18 +128,18 @@ chown www-data /var/www/xmpp-web/ -R
 
 ## Upgrade
 
-### Archive
+### Update from archive
 
 Use the same method as installation or use the [update.sh](docs/update.sh) script. After that, do not forget to edit `local.js`.
 
-### Docker image
+### Update the Docker image
 
 Use `docker pull nioc/xmpp-web:latest` and check if there is some new environment variables to set.
 
 ## Configuration
 
 | `local.js` attribute      | Environment (Docker)             | Default (initial value)                      | Description                                                                                                                                                    |
-| ------------------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|---------------------------|----------------------------------|----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `name`                    | `APP_NAME`                       | `"XMPP web"`                                 | Application name                                                                                                                                               |
 | `transports.websocket`    | `APP_WS`                         | `"wss://chat.domain-web.ltd/xmpp-websocket"` | Websocket endpoint used by application (proxy or direct XMPP server)                                                                                           |
 | `hasRegisteredAccess`     | `APP_REGISTERED_ACCESS`          | `true`                                       | Set to `false` to disable registered users components (guest access only)                                                                                      |
