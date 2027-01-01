@@ -38,9 +38,8 @@ jobs:
         run: |
           # Start Vite 5 seconds to trigger vite-plugin-mkcert (create rootCA.pem)
           timeout 5s pnpm run dev || true
-          # Search rootCA
-          ROOT_CA=$(find ~/.vite-plugin-mkcert ~/.local/share/mkcert ./certs -name "rootCA.pem" 2>/dev/null | head -n 1)
-          echo "Certificat trouvé : $ROOT_CA"
+          ROOT_CA=$(realpath ./certs/rootCA.pem)
+          echo "Root CA: $ROOT_CA"
           echo "NODE_EXTRA_CA_CERTS=$ROOT_CA" >> $GITHUB_ENV
       
       - name: E2E tests
@@ -50,6 +49,6 @@ jobs:
           config: baseUrl=https://localhost:3000/
           start: pnpm run dev
           wait-on: 'https://localhost:3000'
-        env:
+        #env:
           # NODE_TLS_REJECT_UNAUTHORIZED: 0
-          NODE_OPTIONS: --use-system-ca
+          # NODE_OPTIONS: --use-system-ca
