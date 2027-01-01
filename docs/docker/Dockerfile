@@ -22,10 +22,10 @@ RUN pnpm run build
 # production stage
 FROM nginx/nginx-unprivileged:alpine-slim AS production-stage
 # copy html files
-COPY --from=build-stage /app/dist /usr/share/nginx/html
+COPY --from=build-stage --chown=101:101 /app/dist /usr/share/nginx/html
 # copy nginx conf
-COPY ./docs/docker/998-update-local.js.sh /docker-entrypoint.d/998-update-local.js.sh
-COPY ./docs/docker/default.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=755 ./docs/docker/998-update-local.js.sh /docker-entrypoint.d/998-update-local.js.sh
+COPY --chown=101:101 ./docs/docker/default.conf.template /etc/nginx/templates/default.conf.template
 # set environment variables
 ENV APP_NAME=
 ENV APP_WS=ws://localhost/xmpp-websocket

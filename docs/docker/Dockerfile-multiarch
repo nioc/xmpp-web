@@ -1,10 +1,10 @@
 # Production stage (build was made previously)
 FROM nginx/nginx-unprivileged:alpine-slim
 # copy html files
-COPY xmpp-web /usr/share/nginx/html
+COPY --chown=101:101 xmpp-web /usr/share/nginx/html
 # copy nginx conf
-COPY ./docs/docker/998-update-local.js.sh /docker-entrypoint.d/998-update-local.js.sh
-COPY ./docs/docker/default.conf.template /etc/nginx/templates/default.conf.template
+COPY --chmod=755 ./docs/docker/998-update-local.js.sh /docker-entrypoint.d/998-update-local.js.sh
+COPY --chown=101:101 ./docs/docker/default.conf.template /etc/nginx/templates/default.conf.template
 # set environment variables
 ENV APP_NAME=
 ENV APP_WS=ws://localhost/xmpp-websocket
