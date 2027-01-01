@@ -11,35 +11,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
-      - name: Setup Node.js 24
-        uses: actions/setup-node@v6
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: 'pnpm'
           cache-dependency-path: 'pnpm-lock.yaml'
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           runTests: false
 
       - name: Lint
         run: pnpm run lint
 
+      - name: Get root CA
+        run: |
+          timeout 5s pnpm run dev || true
+          ROOT_CA=$(realpath ./certs/rootCA.pem)
+          echo "Root CA: $ROOT_CA"
+          echo "NODE_EXTRA_CA_CERTS=$ROOT_CA" >> $GITHUB_ENV
+      
       - name: E2E tests
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           install: false
           config: baseUrl=https://localhost:3000/
           start: pnpm run dev
           wait-on: 'https://localhost:3000'
-        env:
-          NODE_TLS_REJECT_UNAUTHORIZED: 0
+          summary-title: 'E2E tests results'

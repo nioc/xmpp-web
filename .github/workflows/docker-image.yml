@@ -21,12 +21,12 @@ jobs:
             latest=true
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Generate changelog from git commits
         id: git-changelog
@@ -90,10 +90,10 @@ jobs:
           echo "Changelog:"
           cat "$TMPFILE"
 
-      - name: Setup Node.js 24
-        uses: actions/setup-node@v6
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: 'pnpm'
           cache-dependency-path: 'pnpm-lock.yaml'
           registry-url: 'https://registry.npmjs.org'
