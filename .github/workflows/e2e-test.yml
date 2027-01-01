@@ -42,4 +42,5 @@ jobs:
           start: pnpm run dev
           wait-on: 'https://localhost:3000'
         env:
-          NODE_TLS_REJECT_UNAUTHORIZED: 0
+          # NODE_TLS_REJECT_UNAUTHORIZED: 0
+          NODE_OPTIONS: --use-system-ca
