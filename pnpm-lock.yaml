@@ -42,8 +42,8 @@ importers:
         specifier: ^1.11.23
         version: 1.11.23
       filesize:
-        specifier: ^11.0.44
-        version: 11.0.44
+        specifier: ^11.0.45
+        version: 11.0.45
       gemoji:
         specifier: ^8.1.0
         version: 8.1.0
@@ -2155,8 +2155,8 @@ packages:
   filelist@1.0.6:
     resolution: {integrity: sha512-5giy2PkLYY1cP39p17Ech+2xlpTRL9HLspOfEgm0L6CwBXBTgsK5ou0JtzYuepxkaQ/tvhCFIJ5uXo0OrM2DxA==}
 
-  filesize@11.0.44:
-    resolution: {integrity: sha512-duVD0tMZDkz9jOJFuE/BrfPbCxnCRmK/TBLwh1SkPz4IymroyH1ZMq6pAJ/PxSV8keeYfbCTVV9FvcBBfoKAdA==}
+  filesize@11.0.45:
+    resolution: {integrity: sha512-+b3miWAGVjBbPK4FRjRU4tNbqMiRPeWqAKgvZAFHm9GDUJQlFPilIve4Rlz3XBybE5OXnjLnnY5Rzo0eyWlh2A==}
     engines: {node: '>= 10.8.0'}
 
   find-cache-dir@3.3.2:
@@ -6324,7 +6324,7 @@ snapshots:
     dependencies:
       minimatch: 5.1.9
 
-  filesize@11.0.44: {}
+  filesize@11.0.45: {}
 
   find-cache-dir@3.3.2:
     dependencies:

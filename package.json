@@ -1,6 +1,6 @@
 {
   "name": "xmpp-web",
-  "version": "0.12.4",
+  "version": "0.12.5",
   "private": true,
   "description": "Lightweight web chat client for XMPP server",
   "homepage": "https://github.com/nioc/xmpp-web",
@@ -47,7 +47,7 @@
     "axios": "^1.23.0",
     "bulma": "^0.9.4",
     "dayjs": "^1.11.23",
-    "filesize": "^11.0.44",
+    "filesize": "^11.0.45",
     "gemoji": "^8.1.0",
     "mime": "^4.1.2",
     "nanoid": "^5.1.16",
