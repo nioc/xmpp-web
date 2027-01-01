@@ -34,6 +34,15 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+      - name: Get certificate
+        run: |
+          # Start Vite 5 seconds to trigger vite-plugin-mkcert (create rootCA.pem)
+          timeout 5s pnpm run dev || true
+          # Search rootCA
+          ROOT_CA=$(find ~/.vite-plugin-mkcert ~/.local/share/mkcert ./certs -name "rootCA.pem" 2>/dev/null | head -n 1)
+          echo "Certificat trouvé : $ROOT_CA"
+          echo "NODE_EXTRA_CA_CERTS=$ROOT_CA" >> $GITHUB_ENV
+      
       - name: E2E tests
         uses: cypress-io/github-action@v7
         with:
