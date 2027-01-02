@@ -7,7 +7,7 @@
       <span class="is-flex is-align-items-center" style="min-width: 0;">
         <room-occupants v-if="isRoom" />
         <bookmark-button v-if="isRoom && !$xmpp.isAnonymous" />
-        <room-configuration-button v-if="isRoom && !$xmpp.isAnonymous" />
+        <room-configuration-button v-if="isRoom && !$xmpp.isAnonymous && isRoomOwner" />
         <invite-guest-button v-if="hasGuestInviteLink" />
         <retrieve-history-button />
         <presence-controller v-if="$xmpp.isAnonymous" :is-navbar-item="false" :is-right="true" class="px-2 mx-2" />
@@ -100,7 +100,11 @@ export default {
       'activeChat',
       'messages',
       'isSendingInactiveChatStates',
+      'rolesInRooms',
     ]),
+    isRoomOwner () {
+      return this.rolesInRooms.some((room) => room.roomId === this.jid && room.affiliation === 'owner')
+    },
     hasGuestInviteLink () {
       return window.config.hasGuestAccess && this.isRoom
     },

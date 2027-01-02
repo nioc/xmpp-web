@@ -106,8 +106,8 @@ export const useStore = defineStore('main', {
     },
 
     // user role in room setter
-    setRoleInRoom (roomId, role) {
-      const roleInRoom = { roomId, role }
+    setRoleInRoom (roomId, role, affiliation) {
+      const roleInRoom = { roomId, role, affiliation }
       const index = this.rolesInRooms.findIndex((roleInRoom) => roleInRoom.roomId === roomId)
       if (index === -1) {
         // add role in room

@@ -198,6 +198,14 @@ describe('XMPP Web for registered users', () => {
       cy.get('#roomsList li').first().click()
         .hash().should('eq', `#/rooms/welcome@conference.${jidDomain}`)
     })
+    it('displays room configuration button to room owners only', () => {
+      const selfPresence = (affiliation) => `<presence to='${jidLocal}@${jidDomain}' from='welcome@conference.${jidDomain}/${jidLocal}' xmlns='jabber:client'><x xmlns='http://jabber.org/protocol/muc#user'><item affiliation='${affiliation}' role='moderator'/><status code='110'/></x></presence>`
+      cy.get('button[title="Configure room"]').should('exist')
+        .then(() => mockServer.emit('message', selfPresence('admin')))
+      cy.get('button[title="Configure room"]').should('not.exist')
+        .then(() => mockServer.emit('message', selfPresence('owner')))
+      cy.get('button[title="Configure room"]').should('exist')
+    })
     it('display received message on active room', () => {
       const msg = 'Hello room, do you copy?'
       mockServer.emit('message', `<message type="groupchat" to="${jidLocal}@${jidDomain}" from="welcome@conference.${jidDomain}/user2" id="C9Sojvuc" xmlns="jabber:client"><body>${msg}</body><active xmlns="http://jabber.org/protocol/chatstates"/><origin-id xmlns="urn:xmpp:sid:0" id="C9Sojvuc"/><stanza-id by='welcome@conference.${jidDomain}' id='PZBaESdTD4BUkPz2' xmlns='urn:xmpp:sid:0'/></message>`)
