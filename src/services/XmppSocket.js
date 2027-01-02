@@ -45,14 +45,15 @@ export default {
       this.isAnonymous = false
     } else {
       this.isAnonymous = true
-      jid = 'anon'
     }
 
     // set domain from user jid or by default
-    const jidParts = jid.split('@')
-    if (jidParts.length > 1) {
-      jid = jidParts[0]
-      domain = jidParts[1]
+    if (jid) {
+      const jidParts = jid.split('@')
+      if (jidParts.length > 1) {
+        jid = jidParts[0]
+        domain = jidParts[1]
+      }
     }
     if (!domain) {
       domain = defaultDomain
@@ -100,6 +101,8 @@ export default {
           localStorage.setItem('barejid', jid.bare)
           localStorage.setItem('jid', this.jid)
           localStorage.setItem('auth', true)
+        } else {
+          this.jid = jid.bare
         }
         // resolve when listen is resolved
         clearTimeout(timeoutId)
