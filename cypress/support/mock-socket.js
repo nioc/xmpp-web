@@ -5,7 +5,7 @@ function getIqId (stanza) {
   return result[1]
 }
 
-export function MockServer({ url, jidLocal, jidDomain } ) {
+export function MockServer({ url, jidLocal, jidDomain, requireAnonymous = false } ) {
   const mockServer = new Server(url)
   mockServer.on('connection', socket => {
     let isAuth = false
@@ -13,11 +13,16 @@ export function MockServer({ url, jidLocal, jidDomain } ) {
     socket.on('message', data => {
       if (data.startsWith('<open') && !isAuth) {
         isAuth = true
+        const anonymousMechanism = requireAnonymous ? '<mechanism>ANONYMOUS</mechanism>' : ''
         socket.send(`<open xmlns='urn:ietf:params:xml:ns:xmpp-framing' xml:lang='en' version='1.0' from='${jidDomain}' id='3e25e594-4c00-4000-8de4-0c913bdfb4c5'/>`)
-        socket.send("<stream:features xmlns='jabber:client' xmlns:stream='http://etherx.jabber.org/streams'><mechanisms xmlns='urn:ietf:params:xml:ns:xmpp-sasl'><mechanism>SCRAM-SHA-1</mechanism><mechanism>PLAIN</mechanism></mechanisms></stream:features>")
+        socket.send(`<stream:features xmlns='jabber:client' xmlns:stream='http://etherx.jabber.org/streams'><mechanisms xmlns='urn:ietf:params:xml:ns:xmpp-sasl'><mechanism>SCRAM-SHA-1</mechanism><mechanism>PLAIN</mechanism>${anonymousMechanism}</mechanisms></stream:features>`)
         return
       }
       if (data.startsWith('<auth ')) {
+        if (requireAnonymous && !data.includes('mechanism="ANONYMOUS"')) {
+          socket.send("<failure xmlns='urn:ietf:params:xml:ns:xmpp-sasl'><not-authorized/></failure>")
+          return
+        }
         socket.send("<success xmlns='urn:ietf:params:xml:ns:xmpp-sasl'/>")
         return
       }
