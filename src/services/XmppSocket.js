@@ -276,7 +276,7 @@ export default {
           } else {
             this.context.$store.setJoinedRoom(fullJid.bare)
           }
-          this.context.$store.setRoleInRoom(fullJid.bare, presence.mucRole)
+          this.context.$store.setRoleInRoom(fullJid.bare, presence.mucRole, presence.mucAffiliation)
         }
         if (presence.type === 'unavailable') {
           // occupant left room
