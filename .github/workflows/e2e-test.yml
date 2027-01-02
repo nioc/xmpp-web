@@ -46,6 +46,6 @@ jobs:
         with:
           install: false
           config: baseUrl=https://localhost:3000/
-          start: pnpm run dev
+          start: pnpm run preview
           wait-on: 'https://localhost:3000'
           summary-title: 'E2E tests results'
